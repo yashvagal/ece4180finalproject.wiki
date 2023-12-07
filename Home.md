@@ -47,140 +47,287 @@ After trips to Micro Center and Best Buy to procure components, we set out to fa
 All source code is included in this repository. Run it by importing the repository into the MBed Cloud Compiler. Make sure to included all the libraries.
 ```#include "mbed.h"
 #include "rtos.h"
-#include "SDFileSystem.h"
 #include "wave_player.h"
+#include "SDFileSystem.h"
+#include "Motor.h"
+//#include "RGBLed.h"
+#include "string"
 #include "uLCD_4DGL.h"
-#include "stdio.h"
 
-SDFileSystem sd(p5, p6, p7, p8, "sd"); // SD card
+Motor motorA(p26, p21, p22); // pwm, fwd, rev
+Motor motorB(p25, p24, p23); // pwm, fwd, rev
 
+// Setup RGB led using PWM pins and class
+//RGBLed myRGBled(p22,p23,p24); //red, green, blue PWM pins
+
+// Setup to play wav file from SD Card
 AnalogOut DACout(p18);
-AnalogIn potentiometer(p20);  // Connect potentiometer to this pin
-
 wave_player waver(&DACout);
-uLCD_4DGL LCD(p9, p10, p11);
+SDFileSystem sd(p5, p6, p7, p8, "sd"); //SD card
+uLCD_4DGL LCD(p9,p10,p11);
 Mutex lcd_mutex;
-PwmOut RGBLED_r(p23);
-PwmOut RGBLED_g(p24);
-PwmOut RGBLED_b(p25);
 
-BusOut myled(LED1, LED2, LED3, LED4);
-Serial blue(p28, p27);
-
-RawSerial pc(USBTX, USBRX);
-RawSerial dev(p28, p27);
+// Setup for bluetooth
+Serial blue(p28,p27);
+BusOut myled(LED1,LED2,LED3,LED4);
 DigitalOut led1(LED1);
+DigitalOut led2(LED2);
+DigitalOut led3(LED3);
 DigitalOut led4(LED4);
+volatile int songid=0;
+volatile bool play=false;
+string path;
 
-float getVolume() {
-    // Read the potentiometer value and map it to a volume range (0.0 to 1.0)
-    float volume = potentiometer.read();
+//also setting any unused analog input pins to digital outputs reduces A/D noise a bit
+//see http://mbed.org/users/chris/notebook/Getting-best-ADC-performance/
+//DigitalOut P16(p16);
+//DigitalOut P17(p17);
+//DigitalOut P19(p19);
+//DigitalOut P20(p20);
+    char bnum = 0;
+    char bhit = 0;
+float motorSpeed = 0.0;
+string song_title[4] = {"bsdop5", "gintamaop17", "drstoneop4", "narutoshippudenop19"};
 
-    // Invert the volume control for clockwise rotation
-    volume = 1.0 - volume;
+void thread1(void const *args)
+{
+    // need to change code to use threads to play the wav file while avoiding disrupting continuous code flow
+    // open wav file
+    FILE *wave_file;
+    while(1)
+    {
+        if(play==true)
+    {
+        led3 = !led3;
+            path = "/sd/";
+            path += song_title[songid];
+            path += ".wav";
+            wave_file=fopen(path.c_str(),"r");
+            waver.play(wave_file);
+            fclose(wave_file);
+            play=false;
+        Thread::wait(1000);
 
-    // Adjust the scaling here (example: map the potentiometer range to 0.2 to 1.0)
-    volume = 0.2 + volume * 0.8;
-
-    return volume;
+        }
+    }
+    
+    
 }
 
-void dev_recv() {
-    char command = dev.getc();
-    switch (command) {
-        case 'S':  // Start playing
-            startPlaying();
-            break;
-        case 'P':  // Pause or stop playing
-            pausePlaying();
-            break;
-        case 'V':  // Adjust volume
-            adjustVolume();
-            break;
-        case '1':  // Play Song 1
-            playSong("/sd/song1.wav");
-            break;
-        case '2':  // Play Song 2
-            playSong("/sd/song2.wav");
-            break;
-        // Add more cases for additional songs
-        default:
-            break;
+/*
+void thread3(void const *args)
+{
+    int i;
+    while(true) 
+    {       // thread loop
+        lcd_mutex.lock();
+        LCD.locate(0,0);
+        //LCD.set_font((unsigned char*) Small_6);
+        LCD.printf("Thread2 count: %d",i);
+        lcd_mutex.unlock();
+        i++;
+        Thread::wait(1000);
     }
 }
-
-void pc_recv() {
-    char command = pc.getc();
-    switch (command) {
-        case 'S':  // Start playing
-            startPlaying();
-            break;
-        case 'P':  // Pause or stop playing
-            pausePlaying();
-            break;
-        case 'V':  // Adjust volume
-            adjustVolume();
-            break;
-        case '1':  // Play Song 1
-            playSong("/sd/song1.wav");
-            break;
-        case '2':  // Play Song 2
-            playSong("/sd/song2.wav");
-            break;
-        // Add more cases for additional songs
-        default:
-            break;
-    }
-}
-
-void startPlaying() {
-    FILE *wave_file = fopen("/sd/current_song.wav", "r");
-    if (wave_file != NULL) {
-        waver.setVolume(getVolume());
-        waver.play(wave_file);
-        fclose(wave_file);
-    }
-}
-
-void pausePlaying() {
-    waver.stop();
-}
-
-void adjustVolume() {
-    waver.setVolume(getVolume());
-}
-
-void playSong(const char* songPath) {
-    FILE *wave_file = fopen(songPath, "r");
-    if (wave_file != NULL) {
-        fclose(wave_file);
-        const char* currentSongPath = "/sd/current_song.wav";
-        remove(currentSongPath);
-        if (rename(songPath, currentSongPath) == 0) {
-            printf("Current song set to %s\n", songPath);
-        } else {
-            printf("Error setting current song\n");
+*/
+/*
+void thread3(void const *args)
+{
+    // need to change code to use threads to play the wav file while avoiding disrupting continuous code flow
+    // open wav file
+    //FILE *wave_file;
+    while(1)
+    {
+        int i=0;
+        if((play==true)&&(i==0))
+        {
+            lcd_mutex.lock();
+            LCD.locate(0,5);
+            lcd_mutex.unlock();
+            LCD.printf(song_title[songid].c_str());
+            Thread::wait(10);
+            i++;
         }
     }
 }
+*/
 
-int main() {
-    LCD.cls();
 
-    Thread t1(thread1);
-    Thread t2(thread2);
-    Thread t3(thread3);
-    Thread t4(thread4);
 
-    pc.baud(9600);
-    dev.baud(9600);
+void thread2(void const *args)
+{
+    // need to change code to use threads to play the wav file while avoiding disrupting continuous code flow
+    // open wav file
+    while(1)
+    {    
+    motorA.speed(motorSpeed);
+    motorB.speed(motorSpeed);
+        if (blue.getc() == '!') 
+        {
+            if (blue.getc() == 'B') 
+            { //button data packet
+                bnum = blue.getc(); //button number
+                bhit = blue.getc(); //1=hit, 0=release
+                if (blue.getc() == char(~('!' + 'B' + bnum + bhit))) 
+                { //checksum OK?
+                   // myled = bnum - '1'; //current button number will appear on LEDs
+                  led4 = !led4;
 
-    pc.attach(&pc_recv, Serial::RxIrq);
-    dev.attach(&dev_recv, Serial::RxIrq);
+                    switch (bnum) 
+                    {
+                        case '1': //number button 1
+                            if (bhit=='1') 
+                            {
+                                //add hit code here
+                                songid = bnum -'1';
+                                play=true;
+                                LCD.printf(song_title[songid].c_str());
+                                led1 = !led1;
+    //                            LCD.printf(song_title[songid].c_str());
 
-    while (true) {
-        Thread::wait(500);
+                                //motorSpeed += 0.2; // speed up
+                                //myRGBled.write(0.0,1.0,0.0); //green
+                            } 
+                            else 
+                            {
+                                //add release code here
+                            }
+                            break;
+                        case '2': //number button 2
+                            if (bhit=='1') 
+                            {
+                            songid = bnum -'1';
+                            play=true;
+                            LCD.printf(song_title[songid].c_str());
+                            led1 = !led1;
+                            } 
+                            break;
+                        case '3': //number button 3
+                            if (bhit=='1') 
+                            {
+                                songid = bnum -'1';
+                                play=true;
+                                LCD.printf(song_title[songid].c_str());
+                                led1 = !led1;
+    //add hit code here
+                            } 
+                            
+                            break;
+                        case '4': //number button 4
+                            if (bhit=='1') 
+                            {
+                                songid = bnum -'1';
+                                play=true;
+                                LCD.printf(song_title[songid].c_str());
+                                led1 = !led1;
+                            }
+                            
+                            break;
+                        case '5': //button 5 up arrow
+                            if (bhit=='1') 
+                            {
+                                led2 = !led2;
+                                //add hit code here
+                                motorA.speed(1.0);
+                                motorB.speed(1.0);
+                                Thread::wait(100);
+                                motorA.speed(0.0);
+                                motorB.speed(0.0);
+                                 // speed up
+                                //myRGBled.write(0.0,1.0,1.0); // teal
+                            } 
+                            break;
+                        case '6': //button 6 down arrow
+                            if (bhit=='1') 
+                            {
+                                led2 = !led2;
+
+                                motorA.speed(-1.0);
+                                motorB.speed(-1.0);
+                                Thread::wait(100);
+                                motorA.speed(0.0);
+                                motorB.speed(0.0);
+                            } 
+                            break;
+                        case '7': //button 7 left arrow
+                            if (bhit=='1') 
+                            {
+                                led2 = !led2;
+                                //add hit code here
+                                //myRGBled.write(0.3,0.0,0.6); // purple
+                                motorA.speed(-1.0);
+                                motorB.speed(1.0);
+                                Thread::wait(100);
+                                motorA.speed(0.0);
+                                motorB.speed(0.0);
+                            } 
+                            
+                            break;
+                        case '8': //button 8 right arrow
+                            if (bhit=='1') 
+                            {
+                                led2 = !led2;
+                                motorA.speed(1.0);
+                                motorB.speed(-1.0);
+                                Thread::wait(100);
+                                motorA.speed(0.0);
+                                motorB.speed(0.0);
+                            } 
+                            
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
+     
+        }   
     }
+}
+
+/*void thread3(void const *args)
+{
+    int i;
+    while(true) 
+    {       // thread loop
+        //lcd_mutex.lock();
+        LCD.locate(0,0);
+        //LCD.set_font((unsigned char*) Small_6);
+        LCD.printf("Thread2 count: %d",i);
+        lcd_mutex.unlock();
+        i++;
+        Thread::wait(100);
+    }
+}
+*/
+
+
+
+
+
+int main()
+{
+  LCD.cls();
+
+    LCD.text_height(1);
+    LCD.text_width(1);
+    LCD.color(WHITE);
+    //LCD.printf("Temp Disp");
+    
+
+
+    
+Thread t1(thread1);
+Thread t2(thread2);
+
+
+//Thread t3(thread3);
+
+    while(1) 
+    {
+        Thread::wait(50);
+    }
+
 }
 ```
 
