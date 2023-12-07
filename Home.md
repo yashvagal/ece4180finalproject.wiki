@@ -37,7 +37,7 @@ After trips to Micro Center and Best Buy to procure components, we set out to fa
 # Schematic and Connection Guide
 ### Pin Diagram: 
 
-![image](https://github.com/yashvagal/ece4180finalproject/assets/57601021/8b6d651d-6541-49c0-994f-edf554572084)
+![image](https://github.com/yashvagal/ece4180finalproject/assets/57601021/ae01ee29-8981-4cd8-9a1c-48675dd102ca)
 
 ### Schematic:
 
