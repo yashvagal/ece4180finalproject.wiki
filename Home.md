@@ -1,8 +1,6 @@
 # Remote Controlled Bluetooth Music Player 
 
-Team Members: Mekhala Bharadwaj, Prathamesh Khare, Prajna, Yash Vagal
-
-Look at our video presentation and demo:
+Team Members: Mekhala Bharadwaj, Prathamesh Khare, Prajna Mahadeva, Yash Vagal
 
 Presentation: 
 
