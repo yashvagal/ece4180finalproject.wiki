@@ -28,7 +28,7 @@ After trips to Micro Center and Best Buy to procure components, we set out to fa
 * Speaker https://os.mbed.com/users/4180_1/notebook/using-a-speaker-for-audio-output/
 * LCD Screen https://os.mbed.com/users/4180_1/notebook/ulcd-144-g2-128-by-128-color-lcd/
 * uSD Card File System https://os.mbed.com/cookbook/SD-Card-File-System
-### From Lab
+### From Lab:
 * 5V Power Supply (and adapter jack)
 * Potentiometer
 * H Bridge Motor
