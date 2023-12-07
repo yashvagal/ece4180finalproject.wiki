@@ -6,14 +6,14 @@ Presentation:
 
 Demonstration:
 
-# Table of Content
+## Table of Content
 * [Project Idea](https://github.com/yashvagal/ece4180finalproject/wiki#project-idea)
 * [Parts List](https://github.com/yashvagal/ece4180finalproject/wiki#parts-list)
 * [Schematic and Connection Guide](https://github.com/yashvagal/ece4180finalproject/wiki#schematic-and-connection-guide)
 * [Source Code](https://github.com/yashvagal/ece4180finalproject/wiki#source-code)
 * [Future Direction](https://github.com/yashvagal/ece4180finalproject/wiki#future-direction)
 
-# Project Idea
+## Project Idea
 We came up with the idea for this gesture-controlled RC car with built-in speakers while brainstorming fun projects to demonstrate Bluetooth and hand gesture recognition capabilities. We wanted to build something that not only highlighted these cool technologies but also brought smiles during a stressful finals season. 
 
 The concept originated when my roommate was playing music in our dorm and his phone rang, which paused the audio. He complained, "I wish I could change songs without ruining the vibe by pulling out my phone." That desire for more seamless music control sparked the idea - what if hand motions could become the interface? 
@@ -21,7 +21,7 @@ The concept originated when my roommate was playing music in our dorm and his ph
 We then wanted a moving platform to house the speakers and bring interactivity beyond static hand waving. We have fond childhood memories of playing with remote-controlled cars, so combining long-range operation with an integrated gesture-DJing sound system seemed like the perfect blend of innovation and entertainment.
 
 After trips to Micro Center and Best Buy to procure components, we set out to fabricate something novel yet retrospectively silly - a hand gesture robotic party on wheels, perhaps pointless but surely smiles-inducing. Seeing people's reactions following our zany contraption around campus while seamlessly cueing new songs through intuitive finger choreography made all those late nights of soldering and coding rewarding. This project taught us how blending disciplines can produce unexpectedly delightful solutions while sharing a spirit of fun.
-# Parts List
+## Parts List
 * mbed Microcontroller (LPC1768) https://os.mbed.com/platforms/mbed-LPC1768/
 * Class D Amplifier https://os.mbed.com/users/4180_1/notebook/tpa2005d1-class-d-audio-amp/
 * Bluetooth Module https://os.mbed.com/users/4180_1/notebook/adafruit-bluefruit-le-uart-friend---bluetooth-low-/
@@ -34,7 +34,7 @@ After trips to Micro Center and Best Buy to procure components, we set out to fa
 * H Bridge Motor
 * Bluetooth Adafruit Deamplfier
 
-# Schematic and Connection Guide
+## Schematic and Connection Guide
 ### Pin Diagram: 
 
 ![image](https://github.com/yashvagal/ece4180finalproject/assets/57601021/ae01ee29-8981-4cd8-9a1c-48675dd102ca)
@@ -43,7 +43,7 @@ After trips to Micro Center and Best Buy to procure components, we set out to fa
 
 ![image](https://github.com/yashvagal/ece4180finalproject/assets/57601021/0499836d-e8ee-4cf4-9c4e-dff46dc29b57)
 
-# Source Code:
+## Source Code:
 All source code is included in this repository. Run it by importing the repository into the MBed Cloud Compiler. Make sure to included all the libraries.
 ```#include "mbed.h"
 #include "rtos.h"
@@ -184,7 +184,7 @@ int main() {
 }
 ```
 
-# Future Direction
+## Future Direction
 In conclusion, developing this gesture-controlled Bluetooth speaker RC car was an incredibly fun and rewarding way to demonstrate long-range wireless communication and hand gesture recognition with a creative twist. It challenged us to move past conventional applications like home automation into more playful integrations tailored to spark joy.
 
 The enthusiastic response from the crowds drawn by its novelty highlights untapped potential enriching experiences by blending leading edge technology with human-centric design. We believe the future possibilities emerging from these interfacing approaches are vast, whether applied to accessibility needs, next-gen interfaces, or imaginative entertainment mediums.
