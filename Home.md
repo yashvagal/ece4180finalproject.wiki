@@ -43,7 +43,7 @@ After trips to Micro Center and Best Buy to procure components, we set out to fa
 
 ![image](https://github.com/yashvagal/ece4180finalproject/assets/57601021/0499836d-e8ee-4cf4-9c4e-dff46dc29b57)
 
-## Source Code:
+## Source Code
 All source code is included in this repository. Run it by importing the repository into the MBed Cloud Compiler. Make sure to included all the libraries.
 ```#include "mbed.h"
 #include "rtos.h"
