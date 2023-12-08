@@ -2,15 +2,13 @@
 
 Team Members: Mekhala Bharadwaj, Prathamesh Khare, Prajna Mahadeva, Yash Vagal
 
-Presentation: 
-
-Demonstration:
-
 ## Table of Content
 * [Project Idea](https://github.com/yashvagal/ece4180finalproject/wiki#project-idea)
 * [Parts List](https://github.com/yashvagal/ece4180finalproject/wiki#parts-list)
 * [Schematic and Connection Guide](https://github.com/yashvagal/ece4180finalproject/wiki#schematic-and-connection-guide)
 * [Source Code](https://github.com/yashvagal/ece4180finalproject/wiki#source-code)
+* [Presentation](https://github.com/yashvagal/ece4180finalproject/wiki/Home/_edit#presentation)
+* [Demo](https://github.com/yashvagal/ece4180finalproject/wiki/Home/_edit#demo)
 * [Future Direction](https://github.com/yashvagal/ece4180finalproject/wiki#future-direction)
 
 ## Project Idea
@@ -334,6 +332,16 @@ Thread t2(thread2);
 
 }
 ```
+
+## Presentation 
+https://docs.google.com/presentation/d/14Aay_Fqr1pk54rqnAp4EX-MZI0SboOUG/edit?usp=drive_link&ouid=106053039595167141386&rtpof=true&sd=true
+
+## Demo
+
+https://github.com/yashvagal/ece4180finalproject/assets/57601021/45d645c2-85d3-4d38-8a57-a2d2a0d47ca1
+
+https://github.com/yashvagal/ece4180finalproject/assets/57601021/a0aebab4-dd77-48fe-829f-4a9978ef9a3c
+
 
 ## Future Direction
 In conclusion, developing this gesture-controlled Bluetooth speaker RC car was an incredibly fun and rewarding way to demonstrate long-range wireless communication and hand gesture recognition with a creative twist. It challenged us to move past conventional applications like home automation into more playful integrations tailored to spark joy.
