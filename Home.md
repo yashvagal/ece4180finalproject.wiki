@@ -12,13 +12,13 @@ Team Members: Mekhala Bharadwaj, Prathamesh Khare, Prajna Mahadeva, Yash Vagal
 * [Future Direction](https://github.com/yashvagal/ece4180finalproject/wiki#future-direction)
 
 ## Project Idea
-We came up with the idea for this gesture-controlled RC car with built-in speakers while brainstorming fun projects to demonstrate Bluetooth and hand gesture recognition capabilities. We wanted to build something that not only highlighted these cool technologies but also brought smiles during a stressful finals season. 
+We came up with the idea for this remote-controlled (RC) car with built-in speakers while brainstorming fun projects to demonstrate Bluetooth capabilities. We wanted to build something that not only highlighted this cool technology but also brought smiles during a stressful finals season.
 
-The concept originated when my roommate was playing music in our dorm and his phone rang, which paused the audio. He complained, "I wish I could change songs without ruining the vibe by pulling out my phone." That desire for more seamless music control sparked the idea - what if hand motions could become the interface? 
+The concept originated when my roommate was playing music in our dorm, and his phone rang, which paused the audio. He complained, "I wish I could change songs without ruining the vibe by pulling out my phone." That desire for more seamless music control sparked the idea - what if we could create a mobile platform for speakers that could be controlled remotely?
 
-We then wanted a moving platform to house the speakers and bring interactivity beyond static hand waving. We have fond childhood memories of playing with remote-controlled cars, so combining long-range operation with an integrated gesture-DJing sound system seemed like the perfect blend of innovation and entertainment.
+We then wanted a moving platform to house the speakers and bring interactivity beyond static setups. We have fond childhood memories of playing with remote-controlled cars, so combining long-range operation with an integrated sound system seemed like the perfect blend of innovation and entertainment.
 
-After trips to Micro Center and Best Buy to procure components, we set out to fabricate something novel yet retrospectively silly - a hand gesture robotic party on wheels, perhaps pointless but surely smiles-inducing. Seeing people's reactions following our zany contraption around campus while seamlessly cueing new songs through intuitive finger choreography made all those late nights of soldering and coding rewarding. This project taught us how blending disciplines can produce unexpectedly delightful solutions while sharing a spirit of fun.
+After trips to Micro Center and Best Buy to procure components, we set out to fabricate something novel yet retrospectively silly - a remote-controlled party on wheels, perhaps pointless but surely smiles-inducing. Seeing people's reactions following our zany contraption around campus made all those late nights of soldering and coding rewarding. This project taught us how blending disciplines can produce unexpectedly delightful solutions while sharing a spirit of fun.
 
 ![image](https://github.com/yashvagal/ece4180finalproject/assets/57601021/bb505367-f935-4910-9a70-5b8a5c4fd724)
 ![image](https://github.com/yashvagal/ece4180finalproject/assets/57601021/d9859b4b-4c53-4f3a-baa1-66b0833c0354)
@@ -344,10 +344,10 @@ https://github.com/yashvagal/ece4180finalproject/assets/57601021/a0aebab4-dd77-4
 
 
 ## Future Direction
-In conclusion, developing this gesture-controlled Bluetooth speaker RC car was an incredibly fun and rewarding way to demonstrate long-range wireless communication and hand gesture recognition with a creative twist. It challenged us to move past conventional applications like home automation into more playful integrations tailored to spark joy.
+In conclusion, developing this Bluetooth speaker RC car was an incredibly fun and rewarding way to explore long-range wireless communication. It challenged us to move past conventional applications like home automation into more playful integrations tailored to spark joy.
 
-The enthusiastic response from the crowds drawn by its novelty highlights untapped potential enriching experiences by blending leading edge technology with human-centric design. We believe the future possibilities emerging from these interfacing approaches are vast, whether applied to accessibility needs, next-gen interfaces, or imaginative entertainment mediums.
+The enthusiastic response from the crowds drawn by its novelty highlights untapped potential for enriching experiences by blending leading-edge technology with human-centric design. We believe the future possibilities emerging from these interfacing approaches are vast, whether applied to accessibility needs, next-gen interfaces, or imaginative entertainment mediums.
 
-Moving forward, we aim to enhance the versatility of the gesture controls using machine learning for custom personalization. We also hope to refine the industrial design and add interactive lighting elements toward a festival-ready scale variant. On the software side, capabilities like gesture-triggered video capture would enable augmented memories.  
+Moving forward, we aim to enhance the versatility of the controls using machine learning for custom personalization. We also hope to refine the industrial design and add interactive lighting elements toward a festival-ready scale variant. On the software side, capabilities like triggered video capture would enable augmented memories.
 
 While originally an amusing demonstration project, the rewarding user responses and multiplier creative possibilities have motivated us to continue iterating. We are excited to determine additional ways to design unexpected moments of delight by fusing engineering disciplines with playful innovation. This experience has reinforced our conviction in leveraging technology channels not just for practical applications but also emotional connections.
