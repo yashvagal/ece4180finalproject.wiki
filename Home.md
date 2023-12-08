@@ -7,8 +7,8 @@ Team Members: Mekhala Bharadwaj, Prathamesh Khare, Prajna Mahadeva, Yash Vagal
 * [Parts List](https://github.com/yashvagal/ece4180finalproject/wiki#parts-list)
 * [Schematic and Connection Guide](https://github.com/yashvagal/ece4180finalproject/wiki#schematic-and-connection-guide)
 * [Source Code](https://github.com/yashvagal/ece4180finalproject/wiki#source-code)
-* [Presentation](https://github.com/yashvagal/ece4180finalproject/wiki/Home/_edit#presentation)
-* [Demo](https://github.com/yashvagal/ece4180finalproject/wiki/Home/_edit#demo)
+* [Presentation](https://github.com/yashvagal/ece4180finalproject/wiki/Home/wiki#presentation)
+* [Demo](https://github.com/yashvagal/ece4180finalproject/wiki/Home/wiki#demo)
 * [Future Direction](https://github.com/yashvagal/ece4180finalproject/wiki#future-direction)
 
 ## Project Idea
