@@ -21,6 +21,10 @@ The concept originated when my roommate was playing music in our dorm and his ph
 We then wanted a moving platform to house the speakers and bring interactivity beyond static hand waving. We have fond childhood memories of playing with remote-controlled cars, so combining long-range operation with an integrated gesture-DJing sound system seemed like the perfect blend of innovation and entertainment.
 
 After trips to Micro Center and Best Buy to procure components, we set out to fabricate something novel yet retrospectively silly - a hand gesture robotic party on wheels, perhaps pointless but surely smiles-inducing. Seeing people's reactions following our zany contraption around campus while seamlessly cueing new songs through intuitive finger choreography made all those late nights of soldering and coding rewarding. This project taught us how blending disciplines can produce unexpectedly delightful solutions while sharing a spirit of fun.
+
+![image](https://github.com/yashvagal/ece4180finalproject/assets/57601021/bb505367-f935-4910-9a70-5b8a5c4fd724)
+![image](https://github.com/yashvagal/ece4180finalproject/assets/57601021/d9859b4b-4c53-4f3a-baa1-66b0833c0354)
+
 ## Parts List
 * mbed Microcontroller (LPC1768) https://os.mbed.com/platforms/mbed-LPC1768/
 * Class D Amplifier https://os.mbed.com/users/4180_1/notebook/tpa2005d1-class-d-audio-amp/
